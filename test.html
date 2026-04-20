@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+
+<html>
+<body>
+
+<h2>Fake News Detector</h2>
+
+<input type="text" id="text" placeholder="Enter news here">
+<button onclick="check()">Check</button>
+
+<h3 id="result"></h3>
+
+<script>
+async function check() {
+  const text = document.getElementById("text").value;
+
+  const res = await fetch("http://localhost:5000/check", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ text })
+  });
+
+  const data = await res.json();
+  document.getElementById("result").innerText = data.result;
+}
+</script>
+
+</body>
+</html>
